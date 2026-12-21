@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights — MyJournal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#245B45',
+        'sage-green': '#A9BFA9',
+        'warm-beige': '#F7F4EC',
+        'soft-cream': '#FFFDF8',
+        'muted-gold': '#D6B56D',
+        'deep-charcoal': '#26332C',
+        'dark-background': '#14251E',
+        'light-primary': '#245B45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2E9D1',
+        'light-on-primary-container': '#17503B',
+        'light-secondary': '#4F6351',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F7DF',
+        'light-on-secondary-container': '#223525',
+        'light-tertiary': '#745B1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD3',
+        'light-on-tertiary-container': '#3F2E00',
+        'light-surface': '#FFFDF8',
+        'light-surface-container-low': '#F7F4EC',
+        'light-surface-container': '#EFECE2',
+        'light-surface-container-high': '#E5E1D5',
+        'light-on-surface': '#26332C',
+        'light-on-surface-variant': '#546259',
+        'light-outline': '#6C7A72',
+        'light-outline-variant': '#DCE5DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9AD3B7',
+        'dark-on-primary': '#003826',
+        'dark-primary-container': '#17503B',
+        'dark-on-primary-container': '#B5EFD2',
+        'dark-secondary': '#A9BFA9',
+        'dark-on-secondary': '#0D1F11',
+        'dark-secondary-container': '#223525',
+        'dark-on-secondary-container': '#D2E9D1',
+        'dark-tertiary': '#D6B56D',
+        'dark-on-tertiary': '#251A00',
+        'dark-tertiary-container': '#5A4304',
+        'dark-on-tertiary-container': '#FFEFD3',
+        'dark-surface': '#14251E',
+        'dark-surface-container-low': '#1A2D25',
+        'dark-surface-container': '#26332C',
+        'dark-surface-container-high': '#304038',
+        'dark-on-surface': '#EAECE8',
+        'dark-on-surface-variant': '#BBCAC0',
+        'dark-outline': '#86948B',
+        'dark-outline-variant': '#3C4A42',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header & Period Filter -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Personal reflection</span>
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface">Insights</h1>
+      </div>
+
+      <!-- Period Filter Pills -->
+      <div class="grid grid-cols-4 gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs" role="group" aria-label="Time period">
+        <button type="button" data-period="week" class="period-btn rounded-full py-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">Week</button>
+        <button type="button" data-period="month" aria-pressed="true" class="period-btn rounded-full py-gutter-xs font-label text-label-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-colors duration-state-change">Month</button>
+        <button type="button" data-period="year" class="period-btn rounded-full py-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">Year</button>
+        <button type="button" data-period="all" class="period-btn rounded-full py-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change">All Time</button>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-section flex-1">
+
+      <!-- 1. Overview Statistics -->
+      <section class="grid grid-cols-2 gap-gutter-md items-stretch" aria-label="Overview statistics">
+        <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Entries</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">menu_book</span>
+          </div>
+          <p id="stat-entries" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">18</p>
+        </article>
+
+        <article class="rounded-md bg-light-tertiary-container dark:bg-dark-tertiary-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-tertiary-container dark:text-dark-on-tertiary-container" data-design-text-token="label-md">Current streak</span>
+            <span class="material-symbols-outlined text-title-md text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          </div>
+          <p id="stat-streak" class="font-headline text-headline-lg text-light-on-tertiary-container dark:text-dark-on-tertiary-container tabular-nums" data-design-text-token="headline-lg">14 days</p>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Favorites</span>
+            <span class="material-symbols-outlined text-title-md text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+          </div>
+          <p id="stat-favorites" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">5</p>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Media items</span>
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">perm_media</span>
+          </div>
+          <p id="stat-media" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">12</p>
+        </article>
+      </section>
+
+      <!-- 2. Mood Activity Graph -->
+      <section class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg" aria-label="Entries per mood">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Entries per mood</h2>
+          <span id="activity-label" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Dec 2026</span>
+        </div>
+
+        <!-- Interactive Per-Mood Bar Chart (8 Moods) -->
+        <div id="mood-bars" class="grid grid-cols-8 gap-gutter-xs items-end h-32 pt-gutter-md" role="group" aria-label="Mood frequency chart">
+          <button type="button" data-mood-name="Happy" data-mood-count="4" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4</span>
+            <span class="mood-bar w-full rounded-t-sm bg-sage-green h-14 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">sentiment_satisfied</span>
+          </button>
+          <button type="button" data-mood-name="Calm" data-mood-count="7" aria-pressed="true" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-primary dark:text-dark-primary tabular-nums">7</span>
+            <span class="mood-bar w-full rounded-t-sm bg-forest-green h-24 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">spa</span>
+          </button>
+          <button type="button" data-mood-name="Sad" data-mood-count="1" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1</span>
+            <span class="mood-bar w-full rounded-t-sm bg-sage-green h-4 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">sentiment_dissatisfied</span>
+          </button>
+          <button type="button" data-mood-name="Angry" data-mood-count="0" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0</span>
+            <span class="mood-bar w-full rounded-t-sm bg-light-surface-container-high dark:bg-dark-surface-container-high h-1.5 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">mood_bad</span>
+          </button>
+          <button type="button" data-mood-name="Anxious" data-mood-count="1" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1</span>
+            <span class="mood-bar w-full rounded-t-sm bg-sage-green h-4 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">air</span>
+          </button>
+          <button type="button" data-mood-name="Excited" data-mood-count="2" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2</span>
+            <span class="mood-bar w-full rounded-t-sm bg-sage-green h-7 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">celebration</span>
+          </button>
+          <button type="button" data-mood-name="Grateful" data-mood-count="5" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5</span>
+            <span class="mood-bar w-full rounded-t-sm bg-muted-gold h-16 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">volunteer_activism</span>
+          </button>
+          <button type="button" data-mood-name="Tired" data-mood-count="2" class="mood-bar-btn flex flex-col items-center gap-gutter-xs h-full justify-end group">
+            <span class="mood-count font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2</span>
+            <span class="mood-bar w-full rounded-t-sm bg-sage-green h-7 transition-opacity duration-state-change group-hover:opacity-80"></span>
+            <span class="material-symbols-outlined text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">bedtime</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Selected mood</span>
+            <span id="selected-mood-label" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">Calm (7)</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Most frequent</span>
+            <span id="top-mood-label" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Calm</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Moods logged</span>
+            <span id="moods-logged-label" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">7 of 8</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Mood Insights -->
+      <section class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md" aria-label="Mood insights">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Mood distribution</h2>
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-label-md" aria-hidden="true">spa</span>
+            Top: Calm
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-label text-label-md">
+              <span class="text-light-on-surface dark:text-dark-on-surface">Calm</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">7 entries</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="w-2/3 h-full rounded-full bg-forest-green"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-label text-label-md">
+              <span class="text-light-on-surface dark:text-dark-on-surface">Grateful</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">5 entries</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="w-1/2 h-full rounded-full bg-muted-gold"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-label text-label-md">
+              <span class="text-light-on-surface dark:text-dark-on-surface">Happy</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">4 entries</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="w-2/5 h-full rounded-full bg-sage-green"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Mood History by Date -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Recent mood dates</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <a href="#entry-dec-21" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+              <span class="tabular-nums">Dec 21</span> • Calm
+            </a>
+            <a href="#entry-dec-20" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+              <span class="tabular-nums">Dec 20</span> • Grateful
+            </a>
+            <a href="#entry-dec-19" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+              <span class="tabular-nums">Dec 19</span> • Happy
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Writing Habits -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Writing habits">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Writing habits</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Writing days</span>
+            <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">16</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Best streak</span>
+            <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">21d</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs h-full">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Avg / week</span>
+            <span class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-lg">4.2</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Media Memories -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Media memories">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Media memories</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">7 photos • 2 videos • 3 audio</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <a href="#entry-tea" class="relative rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFHiN9zrt-Ytc7XfrfkRfEU5wCKlXUAvtP_5mUGfm9BKFBqhPq4j_LEl1DLR-06jHkoKvlSb4C4c1ZFQLlCX4RCPRZ7gJMg_eG5LGMX6GQ4P9q1v6pMHq77btb1KJ5X-KrMBmbi7N46PdPKiURC3t3uxA6aRc18SFKoiD6nVfHYRAMN825nXbBX8ukLRe3Hw7fX-hJpPXFzIpshn9QE87NG-HmSbcD4oLg2LaW3aK3b__WgVPB3rZcGq602Q" alt="Morning tea memory" class="w-full h-28 object-cover">
+            <span class="absolute bottom-gutter-xs left-gutter-xs rounded-full bg-deep-charcoal/75 text-soft-cream px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums">Dec 21</span>
+          </a>
+          <a href="#entry-pine" class="relative rounded-md overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcHSdAaQHT4OhkstHPiknCmiSD7RDK474U61raaHS3xzU8hAVXGAAMkvrCgMNSgM74cUwWb6wwIUyB8eV4g9Hu0WHE8xJ9GSCD4ZFVpL08hT0MMdNEhb1Vs_523p0fUI0VE89wHApIoxOaagnB8YJH6gEZfIQNFKaD2EnOc2eo_RURPd0t6A_F6DpbSqkLpHelEs-ivGlg3-j8ztnyHlNNpc6-7IBxM78n17TFB0wVCmttQjw5L6JrHXQ" alt="Pine trail video memory" class="w-full h-28 object-cover">
+            <span class="absolute bottom-gutter-xs left-gutter-xs inline-flex items-center gap-gutter-xs rounded-full bg-deep-charcoal/75 text-soft-cream px-gutter-sm py-gutter-xs font-label text-label-sm tabular-nums">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">videocam</span>
+              Dec 20
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. Personal Milestones -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Personal milestones">
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Personal milestones</h2>
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article class="rounded-md bg-light-tertiary-container dark:bg-dark-tertiary-container p-gutter-md flex items-center gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-tertiary-container dark:text-dark-on-tertiary-container" data-design-text-token="title-md">First entry</span>
+              <span class="font-label text-label-sm text-light-on-tertiary-container dark:text-dark-on-tertiary-container opacity-80" data-design-text-token="label-sm">Unlocked</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-tertiary-container dark:bg-dark-tertiary-container p-gutter-md flex items-center gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-tertiary-container dark:text-dark-on-tertiary-container" data-design-text-token="title-md">7-day streak</span>
+              <span class="font-label text-label-sm text-light-on-tertiary-container dark:text-dark-on-tertiary-container opacity-80" data-design-text-token="label-sm">Unlocked</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-primary-container dark:bg-dark-primary-container p-gutter-md flex items-center gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_stories</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-primary-container dark:text-dark-on-primary-container" data-design-text-token="title-md">30 entries</span>
+              <span class="font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container opacity-80" data-design-text-token="label-sm">Unlocked</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center gap-gutter-sm h-full">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">flag</span>
+            <div class="flex flex-col">
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">100 entries</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">48 / 100</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Shell (Identical to Home Dashboard & Calendar) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#calendar" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#history" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+          </a>
+        </li>
+        <li>
+          <a href="#insights" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Insights</span>
+          </a>
+        </li>
+        <li>
+          <a href="#settings" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var dataByPeriod = {
+        week: { entries: '6', favorites: '2', media: '4', topMood: 'Calm', logged: '4 of 8', label: 'This week' },
+        month: { entries: '18', favorites: '5', media: '12', topMood: 'Calm', logged: '7 of 8', label: 'Dec 2026' },
+        year: { entries: '48', favorites: '9', media: '24', topMood: 'Calm', logged: '8 of 8', label: '2026' },
+        all: { entries: '112', favorites: '19', media: '47', topMood: 'Grateful', logged: '8 of 8', label: 'All time' }
+      };
+
+      document.querySelectorAll('.period-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var period = btn.getAttribute('data-period');
+          var d = dataByPeriod[period];
+          document.getElementById('stat-entries').textContent = d.entries;
+          document.getElementById('stat-favorites').textContent = d.favorites;
+          document.getElementById('stat-media').textContent = d.media;
+          document.getElementById('top-mood-label').textContent = d.topMood;
+          document.getElementById('moods-logged-label').textContent = d.logged;
+          document.getElementById('activity-label').textContent = d.label;
+
+          document.querySelectorAll('.period-btn').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            if (active) {
+              b.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+              b.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            } else {
+              b.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+              b.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.mood-bar-btn').forEach(function (barBtn) {
+        barBtn.addEventListener('click', function () {
+          var name = barBtn.getAttribute('data-mood-name');
+          var count = barBtn.getAttribute('data-mood-count');
+          document.getElementById('selected-mood-label').textContent = name + ' (' + count + ')';
+          document.querySelectorAll('.mood-bar-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === barBtn));
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

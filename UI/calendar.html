@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar — MyJournal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#245B45',
+        'sage-green': '#A9BFA9',
+        'warm-beige': '#F7F4EC',
+        'soft-cream': '#FFFDF8',
+        'muted-gold': '#D6B56D',
+        'deep-charcoal': '#26332C',
+        'dark-background': '#14251E',
+        'light-primary': '#245B45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2E9D1',
+        'light-on-primary-container': '#17503B',
+        'light-secondary': '#4F6351',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F7DF',
+        'light-on-secondary-container': '#223525',
+        'light-tertiary': '#745B1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD3',
+        'light-on-tertiary-container': '#3F2E00',
+        'light-surface': '#FFFDF8',
+        'light-surface-container-low': '#F7F4EC',
+        'light-surface-container': '#EFECE2',
+        'light-surface-container-high': '#E5E1D5',
+        'light-on-surface': '#26332C',
+        'light-on-surface-variant': '#546259',
+        'light-outline': '#6C7A72',
+        'light-outline-variant': '#DCE5DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9AD3B7',
+        'dark-on-primary': '#003826',
+        'dark-primary-container': '#17503B',
+        'dark-on-primary-container': '#B5EFD2',
+        'dark-secondary': '#A9BFA9',
+        'dark-on-secondary': '#0D1F11',
+        'dark-secondary-container': '#223525',
+        'dark-on-secondary-container': '#D2E9D1',
+        'dark-tertiary': '#D6B56D',
+        'dark-on-tertiary': '#251A00',
+        'dark-tertiary-container': '#5A4304',
+        'dark-on-tertiary-container': '#FFEFD3',
+        'dark-surface': '#14251E',
+        'dark-surface-container-low': '#1A2D25',
+        'dark-surface-container': '#26332C',
+        'dark-surface-container-high': '#304038',
+        'dark-on-surface': '#EAECE8',
+        'dark-on-surface-variant': '#BBCAC0',
+        'dark-outline': '#86948B',
+        'dark-outline-variant': '#3C4A42',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Monthly view</span>
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg-mobile">December 2026</h1>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+        </button>
+        <button type="button" aria-label="Next month" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-section flex-1">
+
+      <!-- Monthly Calendar Grid Card -->
+      <section class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md" aria-label="December 2026 calendar">
+        <div class="grid grid-cols-7 text-center">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Su</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Mo</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Tu</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">We</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Th</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Fr</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Sa</span>
+        </div>
+
+        <div class="grid grid-cols-7 gap-y-gutter-sm text-center tabular-nums">
+          <!-- Empty leading cells for Dec 1 on Tuesday -->
+          <span></span><span></span>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface">1</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface">2</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>3</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface">4</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>5</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface">6</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface dark:text-dark-on-surface">7</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>8</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>9</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>10</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>11</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-tertiary-container dark:text-dark-on-tertiary-container">
+            <span>12</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></span>
+          </button>
+
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>13</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>14</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>15</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>16</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>17</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>18</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>19</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+
+          <button type="button" class="h-10 w-10 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container flex flex-col items-center justify-center font-label text-label-md text-light-on-secondary-container dark:text-dark-on-secondary-container">
+            <span>20</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+          </button>
+          <button type="button" aria-pressed="true" class="h-10 w-10 mx-auto rounded-full bg-light-primary dark:bg-dark-primary flex flex-col items-center justify-center font-label text-label-md text-light-on-primary dark:text-dark-on-primary shadow-sm">
+            <span>21</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-muted-gold"></span>
+          </button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">22</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">23</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">24</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">25</button>
+          <button type="button" class="h-10 w-10 mx-auto rounded-full flex flex-col items-center justify-center font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">26</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            Entry recorded
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-tertiary dark:bg-dark-tertiary"></span>
+            Favorite memory
+          </span>
+        </div>
+      </section>
+
+      <!-- Selected Day's Entries -->
+      <section class="flex flex-col gap-gutter-md" aria-label="Entries for December 21">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Monday, Dec 21</h2>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">1 entry</span>
+        </div>
+
+        <!-- COMPONENT: card-interactive -->
+        <a href="#entry-today" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-lg border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Quiet solstice morning</h3>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">5:54 AM</span>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">The house is still before sunrise. I made a pot of green tea and sat by the window while the frost cleared.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">spa</span>
+              Calm
+            </span>
+          </div>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Shell (Identical to Home Dashboard) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="#home" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="#calendar" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_month</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#history" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">History</span>
+          </a>
+        </li>
+        <li>
+          <a href="#insights" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Insights</span>
+          </a>
+        </li>
+        <li>
+          <a href="#settings" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface">
+            <span class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-full">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            </span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

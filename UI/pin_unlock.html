@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIN Unlock — MyJournal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#245B45',
+        'sage-green': '#A9BFA9',
+        'warm-beige': '#F7F4EC',
+        'soft-cream': '#FFFDF8',
+        'muted-gold': '#D6B56D',
+        'deep-charcoal': '#26332C',
+        'dark-background': '#14251E',
+        'light-primary': '#245B45',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D2E9D1',
+        'light-on-primary-container': '#17503B',
+        'light-secondary': '#4F6351',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E0F7DF',
+        'light-on-secondary-container': '#223525',
+        'light-tertiary': '#745B1C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEFD3',
+        'light-on-tertiary-container': '#3F2E00',
+        'light-surface': '#FFFDF8',
+        'light-surface-container-low': '#F7F4EC',
+        'light-surface-container': '#EFECE2',
+        'light-surface-container-high': '#E5E1D5',
+        'light-on-surface': '#26332C',
+        'light-on-surface-variant': '#546259',
+        'light-outline': '#6C7A72',
+        'light-outline-variant': '#DCE5DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'dark-primary': '#9AD3B7',
+        'dark-on-primary': '#003826',
+        'dark-primary-container': '#17503B',
+        'dark-on-primary-container': '#B5EFD2',
+        'dark-secondary': '#A9BFA9',
+        'dark-on-secondary': '#0D1F11',
+        'dark-secondary-container': '#223525',
+        'dark-on-secondary-container': '#D2E9D1',
+        'dark-tertiary': '#D6B56D',
+        'dark-on-tertiary': '#251A00',
+        'dark-tertiary-container': '#5A4304',
+        'dark-on-tertiary-container': '#FFEFD3',
+        'dark-surface': '#14251E',
+        'dark-surface-container-low': '#1A2D25',
+        'dark-surface-container': '#26332C',
+        'dark-surface-container-high': '#304038',
+        'dark-on-surface': '#EAECE8',
+        'dark-on-surface-variant': '#BBCAC0',
+        'dark-outline': '#86948B',
+        'dark-outline-variant': '#3C4A42',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <main class="max-w-[390px] mx-auto min-h-[884px] bg-light-surface dark:bg-dark-surface px-page-margin py-gutter-xl flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand & Privacy Indicator -->
+    <header class="pt-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+      <div class="w-14 h-14 rounded-xl bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">menu_book</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg-mobile">MyJournal</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Enter your PIN to open your diary</p>
+      </div>
+      <div class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs">
+        <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">shield_lock</span>
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Offline &amp; locally encrypted</span>
+      </div>
+    </header>
+
+    <!-- PIN Indicator Dots & Feedback -->
+    <section class="flex flex-col items-center gap-gutter-md my-gutter-xl" aria-label="PIN entry">
+      <div id="pin-dots" class="flex items-center gap-gutter-lg" role="status" aria-live="polite" aria-label="2 of 4 digits entered">
+        <span class="pin-dot w-4 h-4 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change ease-state-change"></span>
+        <span class="pin-dot w-4 h-4 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change ease-state-change"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-light-outline dark:border-dark-outline bg-transparent transition-colors duration-state-change ease-state-change"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-light-outline dark:border-dark-outline bg-transparent transition-colors duration-state-change ease-state-change"></span>
+      </div>
+      <p id="pin-feedback" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant min-h-[20px]" data-design-text-token="label-md">
+        Auto-locks after 2 minutes of inactivity
+      </p>
+    </section>
+
+    <!-- Numeric Keypad -->
+    <section class="flex flex-col items-center gap-gutter-lg pb-gutter-lg" aria-label="Numeric keypad">
+      <div class="grid grid-cols-3 gap-x-gutter-xl gap-y-gutter-md w-full max-w-[288px]">
+        <button type="button" data-digit="1" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">1</button>
+        <button type="button" data-digit="2" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">2</button>
+        <button type="button" data-digit="3" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">3</button>
+        <button type="button" data-digit="4" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">4</button>
+        <button type="button" data-digit="5" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">5</button>
+        <button type="button" data-digit="6" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">6</button>
+        <button type="button" data-digit="7" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">7</button>
+        <button type="button" data-digit="8" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">8</button>
+        <button type="button" data-digit="9" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">9</button>
+
+        <button type="button" id="biometric-btn" aria-label="Unlock with fingerprint or face" class="h-16 w-16 mx-auto rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container flex items-center justify-center transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">fingerprint</span>
+        </button>
+        <button type="button" data-digit="0" class="pin-key h-16 w-16 mx-auto rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-headline-md tabular-nums flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container active:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">0</button>
+        <button type="button" id="backspace-btn" aria-label="Delete last digit" class="h-16 w-16 mx-auto rounded-full bg-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">backspace</span>
+        </button>
+      </div>
+
+      <!-- COMPONENT: button-tertiary -->
+      <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-transparent text-light-primary dark:text-dark-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container dark:hover:bg-dark-primary-container">
+        <span data-design-text-token="label-lg">Use biometric unlock</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var entered = '12';
+      var dots = document.querySelectorAll('.pin-dot');
+      var feedback = document.getElementById('pin-feedback');
+
+      function renderDots() {
+        dots.forEach(function (dot, i) {
+          if (i < entered.length) {
+            dot.classList.remove('border-2', 'border-light-outline', 'dark:border-dark-outline', 'bg-transparent');
+            dot.classList.add('bg-light-primary', 'dark:bg-dark-primary');
+          } else {
+            dot.classList.remove('bg-light-primary', 'dark:bg-dark-primary');
+            dot.classList.add('border-2', 'border-light-outline', 'dark:border-dark-outline', 'bg-transparent');
+          }
+        });
+      }
+
+      document.querySelectorAll('.pin-key').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (entered.length < 4) {
+            entered += btn.getAttribute('data-digit');
+            renderDots();
+            if (entered.length === 4) {
+              feedback.textContent = 'Verifying local keystore PIN...';
+            }
+          }
+        });
+      });
+
+      document.getElementById('backspace-btn').addEventListener('click', function () {
+        if (entered.length > 0) {
+          entered = entered.slice(0, -1);
+          renderDots();
+          feedback.textContent = 'Auto-locks after 2 minutes of inactivity';
+        }
+      });
+
+      document.getElementById('biometric-btn').addEventListener('click', function () {
+        feedback.textContent = 'Waiting for biometric confirmation...';
+      });
+    })();
+  </script>
+
+
+</body></html>
