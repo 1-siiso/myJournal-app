@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.example.myjournal.domain.model.InsightsPeriod
+import com.example.myjournal.domain.model.Milestone
 import com.example.myjournal.domain.model.MoodCalendarDay
 import com.example.myjournal.ui.components.*
 
@@ -28,6 +29,7 @@ fun InsightsScreen(
 ) {
     val data = uiState.insightsData
     var selectedDayDialog by remember { mutableStateOf<MoodCalendarDay?>(null) }
+    var selectedMilestoneDialog by remember { mutableStateOf<Milestone?>(null) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize()
@@ -203,6 +205,28 @@ fun InsightsScreen(
                 item {
                     WritingHabitsComponent(data = data)
                 }
+
+                // 6. Media Memories & Recent Memories (Part 3)
+                item {
+                    MediaMemoriesComponent(summary = data.mediaMemorySummary)
+                }
+
+                item {
+                    RecentMemoriesGrid(
+                        attachments = data.mediaMemorySummary.recentAttachments,
+                        onEntryClick = onEntryClick
+                    )
+                }
+
+                // 7. Personal Milestones (Part 3)
+                item {
+                    PersonalMilestonesGrid(
+                        milestones = data.milestones,
+                        onMilestoneClick = { milestone ->
+                            selectedMilestoneDialog = milestone
+                        }
+                    )
+                }
             }
         }
     }
@@ -215,6 +239,13 @@ fun InsightsScreen(
                 selectedDayDialog = null
                 onEntryClick(entryId)
             }
+        )
+    }
+
+    selectedMilestoneDialog?.let { milestone ->
+        MilestoneDetailDialog(
+            milestone = milestone,
+            onDismiss = { selectedMilestoneDialog = null }
         )
     }
 }
