@@ -87,6 +87,11 @@ class MainActivity : ComponentActivity() {
                                 onPeriodSelected = { period -> viewModel.setPeriod(period) },
                                 onNavigateToEditor = {
                                     navController.navigate(Screen.Editor.createRoute())
+                                },
+                                onPrevMonth = { viewModel.prevMonth() },
+                                onNextMonth = { viewModel.nextMonth() },
+                                onEntryClick = { entryId ->
+                                    navController.navigate(Screen.Editor.createRoute(entryId))
                                 }
                             )
                         }
