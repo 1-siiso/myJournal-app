@@ -8,20 +8,26 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.example.myjournal.domain.model.InsightsPeriod
+import com.example.myjournal.domain.model.MoodCalendarDay
+import com.example.myjournal.ui.components.*
 
 @Composable
 fun InsightsScreen(
     uiState: InsightsUiState,
     onPeriodSelected: (InsightsPeriod) -> Unit,
-    onNavigateToEditor: () -> Unit
+    onNavigateToEditor: () -> Unit,
+    onPrevMonth: () -> Unit,
+    onNextMonth: () -> Unit,
+    onEntryClick: (Long) -> Unit
 ) {
     val data = uiState.insightsData
+    var selectedDayDialog by remember { mutableStateOf<MoodCalendarDay?>(null) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize()
@@ -88,7 +94,7 @@ fun InsightsScreen(
                 }
             }
 
-            // Empty State or Statistics Dashboard
+            // Empty State or Analytics Dashboard
             if (data.totalEntries == 0) {
                 item {
                     Card(
@@ -124,21 +130,19 @@ fun InsightsScreen(
                     }
                 }
             } else {
-                // 1. Overview Statistics Cards (2x2 grid)
+                // 1. Overview Statistics Cards
                 item {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            // Total Entries
                             StatCard(
                                 title = "Entries",
                                 value = data.totalEntries.toString(),
                                 icon = Icons.Default.MenuBook,
                                 modifier = Modifier.weight(1f)
                             )
-                            // Current Streak
                             StatCard(
                                 title = "Current streak",
                                 value = "${data.currentStreak} days",
@@ -153,14 +157,12 @@ fun InsightsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            // Favorites
                             StatCard(
                                 title = "Favorites",
                                 value = data.favoriteCount.toString(),
                                 icon = Icons.Default.Favorite,
                                 modifier = Modifier.weight(1f)
                             )
-                            // Media Items
                             StatCard(
                                 title = "Media items",
                                 value = data.mediaCount.toString(),
@@ -171,81 +173,49 @@ fun InsightsScreen(
                     }
                 }
 
-                // 2. Writing Activity Summary
+                // 2. Writing Activity Charts (Part 2)
                 item {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(20.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Text(
-                                text = "Writing Activity Summary",
-                                style = MaterialTheme.typography.headlineMedium
-                            )
-                            Divider(color = MaterialTheme.colorScheme.outlineVariant)
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                ActivityStatItem("Total Entries", "${data.totalEntries}")
-                                ActivityStatItem("Active Days", "${data.activeWritingDays}")
-                                ActivityStatItem("Avg / Day", String.format("%.1f", data.avgEntriesPerActiveDay))
-                            }
-                            Spacer(modifier = Modifier.height(8.dp))
-                            // Reserved section for Part 2 charts
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(80px.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(MaterialTheme.colorScheme.surfaceContainer),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "Advanced Chart (Coming in Part 2)",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
+                    WritingActivityChartComponent(activityPoints = data.writingActivityPoints)
                 }
 
-                // 3. Word Count & Milestones
+                // 3. Mood Distribution (Part 2)
                 item {
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(20.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Text(
-                                text = "Word Count & Details",
-                                style = MaterialTheme.typography.headlineMedium
-                            )
-                            Text(
-                                text = "Total words written: ${data.totalWords}",
-                                style = MaterialTheme.typography.bodyLarge
-                            )
-                            Text(
-                                text = "Photos: ${data.photoCount} • Videos: ${data.videoCount} • Audio: ${data.audioCount}",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                    MoodDistributionComponent(distribution = data.moodDistribution)
+                }
+
+                // 4. Mood Calendar (Part 2)
+                item {
+                    MoodCalendarComponent(
+                        year = uiState.calendarYear,
+                        month = uiState.calendarMonth,
+                        calendarDays = data.calendarDays,
+                        onPrevMonth = onPrevMonth,
+                        onNextMonth = onNextMonth,
+                        onDayClick = { day ->
+                            if (day.hasEntries) {
+                                selectedDayDialog = day
+                            }
                         }
-                    }
+                    )
+                }
+
+                // 5. Writing Habits (Part 2)
+                item {
+                    WritingHabitsComponent(data = data)
                 }
             }
         }
+    }
+
+    selectedDayDialog?.let { day ->
+        DateEntriesDialog(
+            day = day,
+            onDismiss = { selectedDayDialog = null },
+            onEntryClick = { entryId ->
+                selectedDayDialog = null
+                onEntryClick(entryId)
+            }
+        )
     }
 }
 
@@ -291,20 +261,5 @@ fun StatCard(
                 color = contentColor
             )
         }
-    }
-}
-
-@Composable
-fun ActivityStatItem(label: String, value: String) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.titleLarge
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
     }
 }
