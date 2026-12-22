@@ -23,7 +23,9 @@ class InsightsViewModel @Inject constructor(
     private val getWritingActivityChartUseCase: GetWritingActivityChartUseCase,
     private val getMoodDistributionUseCase: GetMoodDistributionUseCase,
     private val getMoodCalendarUseCase: GetMoodCalendarUseCase,
-    private val getWritingHabitsUseCase: GetWritingHabitsUseCase
+    private val getWritingHabitsUseCase: GetWritingHabitsUseCase,
+    private val getMediaMemoriesUseCase: GetMediaMemoriesUseCase,
+    private val getPersonalMilestonesUseCase: GetPersonalMilestonesUseCase
 ) : ViewModel() {
 
     private val _selectedPeriod = MutableStateFlow(InsightsPeriod.MONTH)
@@ -41,6 +43,8 @@ class InsightsViewModel @Inject constructor(
         val moodDist = getMoodDistributionUseCase(entries)
         val calendarDays = getMoodCalendarUseCase(entries, year, month)
         val habits = getWritingHabitsUseCase(entries)
+        val mediaSummary = getMediaMemoriesUseCase(entries)
+        val milestones = getPersonalMilestonesUseCase(entries, baseInsights.currentStreak)
 
         val enrichedInsights = baseInsights.copy(
             totalWords = habits.totalWords,
@@ -49,7 +53,9 @@ class InsightsViewModel @Inject constructor(
             mostActiveDay = habits.mostActiveDay,
             writingActivityPoints = activityPoints,
             moodDistribution = moodDist,
-            calendarDays = calendarDays
+            calendarDays = calendarDays,
+            mediaMemorySummary = mediaSummary,
+            milestones = milestones
         )
 
         InsightsUiState(

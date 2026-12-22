@@ -21,5 +21,7 @@ data class InsightsData(
     val totalMoodsAvailable: Int = 8,
     val writingActivityPoints: List<WritingActivityPoint> = emptyList(),
     val moodDistribution: List<MoodDistributionItem> = emptyList(),
-    val calendarDays: List<MoodCalendarDay> = emptyList()
+    val calendarDays: List<MoodCalendarDay> = emptyList(),
+    val mediaMemorySummary: MediaMemorySummary = MediaMemorySummary(),
+    val milestones: List<Milestone> = emptyList()
 )
