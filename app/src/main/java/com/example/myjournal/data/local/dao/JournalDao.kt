@@ -32,6 +32,10 @@ interface JournalDao {
     @Query("SELECT * FROM media_attachments")
     suspend fun getAllMediaAttachments(): List<MediaAttachmentEntity>
 
+    @Query("SELECT COUNT(*) FROM journal_entries WHERE timestamp >= :startTime AND timestamp <= :endTime")
+    suspend fun getEntryCountInRange(startTime: Long, endTime: Long): Int
+
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMedia(media: MediaAttachmentEntity)
 
