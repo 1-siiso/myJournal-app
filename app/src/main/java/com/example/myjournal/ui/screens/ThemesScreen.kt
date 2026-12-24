@@ -17,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.myjournal.domain.model.AppThemeMode
 import com.example.myjournal.ui.theme.*
@@ -108,6 +110,9 @@ fun ThemesScreen(
                                 color = if (isSelected) themeInfo.primary else themeInfo.primary.copy(alpha = 0.3f),
                                 shape = MaterialTheme.shapes.large
                             )
+                            .semantics {
+                                contentDescription = "${themeInfo.name} theme, ${if (isSelected) "selected" else "unselected"}"
+                            }
                     ) {
                         Row(
                             modifier = Modifier
