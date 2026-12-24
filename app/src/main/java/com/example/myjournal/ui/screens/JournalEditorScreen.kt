@@ -1,12 +1,18 @@
 package com.example.myjournal.ui.screens
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.media.MediaPlayer
+import android.media.MediaRecorder
 import android.net.Uri
+import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -21,7 +27,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.AudioFile
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -62,12 +70,14 @@ import com.example.myjournal.ui.util.accentColor
 import com.example.myjournal.ui.util.icon
 import com.example.myjournal.ui.util.rememberLocalImageBitmap
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -107,9 +117,40 @@ fun JournalEditorScreen(
     }
 
     var showAttachSheet by remember { mutableStateOf(false) }
+    var showAudioRecordDialog by remember { mutableStateOf(false) }
+    var isRecordingAudio by remember { mutableStateOf(false) }
+    var recordingSeconds by remember { mutableIntStateOf(0) }
+    var audioRecorder by remember { mutableStateOf<MediaRecorder?>(null) }
+    var currentAudioFile by remember { mutableStateOf<File?>(null) }
+    var pendingCaptureFile by remember { mutableStateOf<File?>(null) }
+    var pendingCameraAction by remember { mutableStateOf<String?>(null) } // "photo" or "video"
+
     var previewImagePath by remember { mutableStateOf<String?>(null) }
     var playingAudioUri by remember { mutableStateOf<String?>(null) }
     var mediaPlayer by remember { mutableStateOf<MediaPlayer?>(null) }
+
+    LaunchedEffect(isRecordingAudio) {
+        if (isRecordingAudio) {
+            recordingSeconds = 0
+            while (isRecordingAudio) {
+                delay(1000)
+                recordingSeconds++
+            }
+        }
+    }
+
+    fun stopAndReleaseRecorder() {
+        try {
+            audioRecorder?.stop()
+        } catch (_: Exception) {
+        }
+        try {
+            audioRecorder?.release()
+        } catch (_: Exception) {
+        }
+        audioRecorder = null
+        isRecordingAudio = false
+    }
 
     DisposableEffect(Unit) {
         onDispose {
@@ -118,7 +159,26 @@ fun JournalEditorScreen(
             } catch (_: Exception) {
             }
             mediaPlayer = null
+            stopAndReleaseRecorder()
         }
+    }
+
+    fun createMediaFile(extension: String): File {
+        val dir = File(context.filesDir, "memory_media").apply { mkdirs() }
+        return File(dir, "${UUID.randomUUID()}.$extension")
+    }
+
+    fun fileToContentUri(file: File): Uri {
+        return FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+    }
+
+    fun addMediaPath(path: String, type: MediaType) {
+        mediaList = mediaList + MediaAttachment(
+            entryId = entry?.id ?: 0L,
+            uri = path,
+            type = type,
+            timestamp = System.currentTimeMillis()
+        )
     }
 
     fun addMediaFromUri(uri: Uri, type: MediaType) {
@@ -126,13 +186,7 @@ fun JournalEditorScreen(
             val savedPath = withContext(Dispatchers.IO) {
                 LocalMediaStorage.copyUriToInternalStorage(context, uri, folder = "memory_media")
             }
-            val finalPath = savedPath ?: uri.toString()
-            mediaList = mediaList + MediaAttachment(
-                entryId = entry?.id ?: 0L,
-                uri = finalPath,
-                type = type,
-                timestamp = System.currentTimeMillis()
-            )
+            addMediaPath(savedPath ?: uri.toString(), type)
         }
     }
 
@@ -152,6 +206,126 @@ fun JournalEditorScreen(
         contract = ActivityResultContracts.GetContent()
     ) { uri ->
         if (uri != null) addMediaFromUri(uri, MediaType.AUDIO)
+    }
+
+    val takePictureLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.TakePicture()
+    ) { success ->
+        val file = pendingCaptureFile
+        pendingCaptureFile = null
+        if (success && file != null && file.exists()) {
+            addMediaPath(file.absolutePath, MediaType.IMAGE)
+        } else {
+            file?.delete()
+        }
+    }
+
+    val captureVideoLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CaptureVideo()
+    ) { success ->
+        val file = pendingCaptureFile
+        pendingCaptureFile = null
+        if (success && file != null && file.exists()) {
+            addMediaPath(file.absolutePath, MediaType.VIDEO)
+        } else {
+            file?.delete()
+        }
+    }
+
+    fun launchCameraPhoto() {
+        try {
+            val file = createMediaFile("jpg")
+            pendingCaptureFile = file
+            takePictureLauncher.launch(fileToContentUri(file))
+        } catch (_: Exception) {
+            pendingCaptureFile = null
+            Toast.makeText(context, "Unable to open camera", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun launchCameraVideo() {
+        try {
+            val file = createMediaFile("mp4")
+            pendingCaptureFile = file
+            captureVideoLauncher.launch(fileToContentUri(file))
+        } catch (_: Exception) {
+            pendingCaptureFile = null
+            Toast.makeText(context, "Unable to open video recorder", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun startAudioRecording() {
+        try {
+            val file = createMediaFile("m4a")
+            currentAudioFile = file
+            val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                MediaRecorder(context)
+            } else {
+                @Suppress("DEPRECATION")
+                MediaRecorder()
+            }
+            recorder.apply {
+                setAudioSource(MediaRecorder.AudioSource.MIC)
+                setOutputFormat(MediaRecorder.OutputFormat.MPEG_4)
+                setAudioEncoder(MediaRecorder.AudioEncoder.AAC)
+                setAudioEncodingBitRate(96000)
+                setAudioSamplingRate(44100)
+                setOutputFile(file.absolutePath)
+                prepare()
+                start()
+            }
+            audioRecorder = recorder
+            isRecordingAudio = true
+            showAudioRecordDialog = true
+        } catch (_: Exception) {
+            currentAudioFile?.delete()
+            currentAudioFile = null
+            stopAndReleaseRecorder()
+            Toast.makeText(context, "Unable to start microphone recording", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        val action = pendingCameraAction
+        pendingCameraAction = null
+        if (granted) {
+            if (action == "photo") launchCameraPhoto() else if (action == "video") launchCameraVideo()
+        } else {
+            Toast.makeText(context, "Camera permission is required to capture media", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    val audioPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            startAudioRecording()
+        } else {
+            Toast.makeText(context, "Microphone permission is required to record voice", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun requestCameraAndLaunch(action: String) {
+        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            if (action == "photo") launchCameraPhoto() else launchCameraVideo()
+        } else {
+            pendingCameraAction = action
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    fun requestAudioAndRecord() {
+        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            startAudioRecording()
+        } else {
+            audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
     }
 
     fun toggleAudioPlayback(path: String) {
@@ -195,8 +369,9 @@ fun JournalEditorScreen(
 
     fun openVideo(path: String) {
         try {
+            val file = File(path)
+            val uri = if (file.exists()) fileToContentUri(file) else Uri.parse(path)
             val intent = Intent(Intent.ACTION_VIEW).apply {
-                val uri = if (File(path).exists()) Uri.fromFile(File(path)) else Uri.parse(path)
                 setDataAndType(uri, "video/*")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
@@ -345,70 +520,60 @@ fun JournalEditorScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                            // Insert / Upload from phone
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = CircleShape,
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .clickable { showAttachSheet = true }
                             ) {
-                                Surface(
-                                    color = MaterialTheme.colorScheme.primaryContainer,
-                                    shape = CircleShape,
-                                    modifier = Modifier
-                                        .size(40.dp)
-                                        .clip(CircleShape)
-                                        .clickable { showAttachSheet = true }
-                                ) {
-                                    Box(contentAlignment = Alignment.Center) {
-                                        Icon(
-                                            imageVector = Icons.Default.AttachFile,
-                                            contentDescription = "Attach media",
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
-                                }
-                                IconButton(
-                                    onClick = {
-                                        photoPicker.launch(
-                                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                                        )
-                                    }
-                                ) {
+                                Box(contentAlignment = Alignment.Center) {
                                     Icon(
-                                        imageVector = Icons.Default.PhotoLibrary,
-                                        contentDescription = "Add photo",
-                                        tint = Color(0xFF2E9E6B)
-                                    )
-                                }
-                                IconButton(
-                                    onClick = {
-                                        videoPicker.launch(
-                                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.VideoOnly)
-                                        )
-                                    }
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Videocam,
-                                        contentDescription = "Add video",
-                                        tint = Color(0xFF4A78B8)
+                                        imageVector = Icons.Default.AttachFile,
+                                        contentDescription = "Upload from phone",
+                                        tint = MaterialTheme.colorScheme.primary
                                     )
                                 }
                             }
 
-                            Button(
-                                onClick = { audioPicker.launch("audio/*") },
-                                shape = CircleShape,
-                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = MaterialTheme.colorScheme.primary,
-                                    contentColor = MaterialTheme.colorScheme.onPrimary
-                                )
+                            // 3 live capture controls: Camera Photo, Record Video, Record Voice
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.Mic,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text("Audio", style = MaterialTheme.typography.labelMedium)
+                                IconButton(onClick = { requestCameraAndLaunch("photo") }) {
+                                    Icon(
+                                        imageVector = Icons.Default.PhotoCamera,
+                                        contentDescription = "Take photo",
+                                        tint = Color(0xFF2E9E6B)
+                                    )
+                                }
+                                IconButton(onClick = { requestCameraAndLaunch("video") }) {
+                                    Icon(
+                                        imageVector = Icons.Default.Videocam,
+                                        contentDescription = "Record video",
+                                        tint = Color(0xFF4A78B8)
+                                    )
+                                }
+                                Button(
+                                    onClick = { requestAudioAndRecord() },
+                                    shape = CircleShape,
+                                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = MaterialTheme.colorScheme.onPrimary
+                                    )
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Mic,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text("Record", style = MaterialTheme.typography.labelMedium)
+                                }
                             }
                         }
                     }
@@ -731,6 +896,132 @@ fun JournalEditorScreen(
                 }
 
                 Spacer(modifier = Modifier.height(8.dp))
+            }
+        }
+    }
+
+    // Voice Reflection Recording Dialog
+    if (showAudioRecordDialog) {
+        val mm = recordingSeconds / 60
+        val ss = recordingSeconds % 60
+        val timerText = String.format(Locale.getDefault(), "%02d:%02d", mm, ss)
+
+        Dialog(
+            onDismissRequest = {
+                stopAndReleaseRecorder()
+                currentAudioFile?.delete()
+                currentAudioFile = null
+                showAudioRecordDialog = false
+            }
+        ) {
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = RoundedCornerShape(24.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                tonalElevation = 4.dp
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(20.dp)
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "Voice reflection",
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = timerText,
+                            style = MaterialTheme.typography.headlineLarge.copy(
+                                fontFamily = FontFamily.Monospace
+                            ),
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
+
+                    // Simple waveform bars
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.height(48.dp)
+                    ) {
+                        val baseHeights = listOf(16, 30, 42, 22, 46, 28, 38, 20, 40, 18)
+                        baseHeights.forEachIndexed { idx, h ->
+                            val pulse = if (isRecordingAudio && (recordingSeconds + idx) % 2 == 0) 6 else 0
+                            Box(
+                                modifier = Modifier
+                                    .width(6.dp)
+                                    .height((h - pulse).coerceAtLeast(10).dp)
+                                    .clip(CircleShape)
+                                    .background(
+                                        if (idx % 2 == 0) MaterialTheme.colorScheme.secondary
+                                        else MaterialTheme.colorScheme.primary
+                                    )
+                            )
+                        }
+                    }
+
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(20.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceContainerLow,
+                            shape = CircleShape,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(CircleShape)
+                                .clickable {
+                                    stopAndReleaseRecorder()
+                                    currentAudioFile?.delete()
+                                    currentAudioFile = null
+                                    showAudioRecordDialog = false
+                                }
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Default.Delete,
+                                    contentDescription = "Discard recording",
+                                    tint = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
+
+                        Surface(
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            shape = CircleShape,
+                            modifier = Modifier
+                                .size(56.dp)
+                                .clip(CircleShape)
+                                .clickable {
+                                    val savedFile = currentAudioFile
+                                    stopAndReleaseRecorder()
+                                    currentAudioFile = null
+                                    showAudioRecordDialog = false
+                                    if (savedFile != null && savedFile.exists() && savedFile.length() > 0) {
+                                        addMediaPath(savedFile.absolutePath, MediaType.AUDIO)
+                                    } else {
+                                        savedFile?.delete()
+                                    }
+                                }
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = "Save voice note",
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(28.dp)
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
     }
