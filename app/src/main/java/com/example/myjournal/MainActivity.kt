@@ -100,7 +100,21 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable(Screen.History.route) {
-                            HistoryScreen()
+                            val historyViewModel: com.example.myjournal.ui.screens.history.HistoryViewModel = hiltViewModel()
+                            val historyUiState by historyViewModel.uiState.collectAsState()
+
+                            HistoryScreen(
+                                uiState = historyUiState,
+                                onSearchChange = { q -> historyViewModel.setSearchQuery(q) },
+                                onSortChange = { s -> historyViewModel.setSortOrder(s) },
+                                onMoodSelect = { m -> historyViewModel.setSelectedMood(m) },
+                                onFavoritesToggle = { historyViewModel.toggleFavoritesOnly() },
+                                onEntryClick = { entryId ->
+                                    navController.navigate(Screen.Editor.createRoute(entryId))
+                                },
+                                onDeleteEntry = { entry -> historyViewModel.deleteEntry(entry) },
+                                onToggleFavorite = { entry -> historyViewModel.toggleFavorite(entry) }
+                            )
                         }
                         composable(Screen.Insights.route) {
                             val viewModel: InsightsViewModel = hiltViewModel()
