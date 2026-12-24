@@ -49,28 +49,32 @@ class GetWritingActivityChartUseCase @Inject constructor() {
                 points
             }
             InsightsPeriod.MONTH -> {
-                // Last 4 weeks or daily of current month (e.g. 30 days grouped in 5 blocks or last 30 days)
+                // Last 7 days with date number only (month shown as header)
                 val points = mutableListOf<WritingActivityPoint>()
-                val sdf = SimpleDateFormat("MMM d", Locale.getDefault())
+                val sdfDayNum = SimpleDateFormat("d", Locale.getDefault())
+                val sdfFull = SimpleDateFormat("MMMM d", Locale.getDefault())
 
-                for (i in 29 downTo 0 step 3) {
+                for (i in 6 downTo 0) {
                     val targetCal = Calendar.getInstance(TimeZone.getDefault()).apply {
                         timeInMillis = now
                         add(Calendar.DAY_OF_YEAR, -i)
                     }
                     val start = targetCal.clone() as Calendar
                     start.set(Calendar.HOUR_OF_DAY, 0)
+                    start.set(Calendar.MINUTE, 0)
+                    start.set(Calendar.SECOND, 0)
 
                     val end = targetCal.clone() as Calendar
-                    end.add(Calendar.DAY_OF_YEAR, 2)
                     end.set(Calendar.HOUR_OF_DAY, 23)
+                    end.set(Calendar.MINUTE, 59)
+                    end.set(Calendar.SECOND, 59)
 
                     val count = entries.count { it.timestamp in start.timeInMillis..end.timeInMillis }
                     points.add(
                         WritingActivityPoint(
-                            label = sdf.format(targetCal.time),
+                            label = sdfDayNum.format(targetCal.time),
                             count = count,
-                            dateLabel = sdf.format(targetCal.time),
+                            dateLabel = sdfFull.format(targetCal.time),
                             timestamp = targetCal.timeInMillis
                         )
                     )
