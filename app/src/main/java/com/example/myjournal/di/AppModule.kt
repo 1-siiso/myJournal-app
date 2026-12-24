@@ -46,8 +46,10 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideUserPreferencesRepository(): UserPreferencesRepository {
-        return UserPreferencesRepositoryImpl()
+    fun provideUserPreferencesRepository(
+        @ApplicationContext context: Context
+    ): UserPreferencesRepository {
+        return UserPreferencesRepositoryImpl(context)
     }
 
     @Provides

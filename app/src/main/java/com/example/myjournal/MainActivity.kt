@@ -3,6 +3,7 @@ package com.example.myjournal
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
@@ -11,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
+import com.example.myjournal.domain.model.AppThemeMode
 import com.example.myjournal.ui.components.BottomNavigationBar
 import com.example.myjournal.ui.navigation.Screen
 import com.example.myjournal.ui.screens.*
@@ -26,11 +28,18 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MyJournalTheme {
-                val homeViewModel: HomeViewModel = hiltViewModel()
-                val homeUiState by homeViewModel.uiState.collectAsState()
-                val profile = homeUiState.userProfile
+            val homeViewModel: HomeViewModel = hiltViewModel()
+            val homeUiState by homeViewModel.uiState.collectAsState()
+            val profile = homeUiState.userProfile
 
+            val systemDark = isSystemInDarkTheme()
+            val darkTheme = when (profile.themeMode) {
+                AppThemeMode.SYSTEM -> systemDark
+                AppThemeMode.LIGHT -> false
+                AppThemeMode.DARK -> true
+            }
+
+            MyJournalTheme(darkTheme = darkTheme) {
                 var isUnlocked by remember { mutableStateOf(false) }
 
                 when {
