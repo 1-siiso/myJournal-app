@@ -5,7 +5,9 @@ import androidx.room.Room
 import com.example.myjournal.data.local.AppDatabase
 import com.example.myjournal.data.local.dao.JournalDao
 import com.example.myjournal.data.repository.JournalRepositoryImpl
+import com.example.myjournal.data.repository.UserPreferencesRepositoryImpl
 import com.example.myjournal.domain.repository.JournalRepository
+import com.example.myjournal.domain.repository.UserPreferencesRepository
 import com.example.myjournal.domain.usecase.*
 import dagger.Module
 import dagger.Provides
@@ -40,6 +42,12 @@ object AppModule {
     @Singleton
     fun provideJournalRepository(dao: JournalDao): JournalRepository {
         return JournalRepositoryImpl(dao)
+    }
+
+    @Provides
+    @Singleton
+    fun provideUserPreferencesRepository(): UserPreferencesRepository {
+        return UserPreferencesRepositoryImpl()
     }
 
     @Provides
