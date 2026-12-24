@@ -21,6 +21,9 @@ import androidx.compose.ui.unit.dp
 import com.example.myjournal.domain.model.AppThemeMode
 import com.example.myjournal.ui.theme.*
 
+/**
+ * Data class representing color palette and details for a selectable app theme.
+ */
 data class ThemeItemInfo(
     val mode: AppThemeMode,
     val name: String,
@@ -31,6 +34,9 @@ data class ThemeItemInfo(
     val text: Color
 )
 
+/**
+ * List of available themes supported by MyJournal.
+ */
 val availableThemesList = listOf(
     ThemeItemInfo(AppThemeMode.LIGHT, "Light", LightBg, LightSurfaceColor, LightPrimaryColor, LightAccentColor, LightTextColor),
     ThemeItemInfo(AppThemeMode.BLACK, "Black", BlackBg, BlackSurfaceColor, BlackPrimaryColor, BlackAccentColor, BlackTextColor),
@@ -41,6 +47,10 @@ val availableThemesList = listOf(
     ThemeItemInfo(AppThemeMode.SAND, "Sand", SandBg, SandSurfaceColor, SandPrimaryColor, SandAccentColor, SandTextColor),
 )
 
+/**
+ * ThemesScreen allows users to choose from 7 distinct color themes with live color palette previews
+ * and instant theme switching persistence.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ThemesScreen(
