@@ -11,7 +11,13 @@ import javax.inject.Singleton
 @Singleton
 class UserPreferencesRepositoryImpl @Inject constructor() : UserPreferencesRepository {
 
-    private val _userProfile = MutableStateFlow(UserProfile(username = "Elena", isJournalLocked = false))
+    private val _userProfile = MutableStateFlow(
+        UserProfile(
+            username = "",
+            isJournalLocked = false,
+            isSetupCompleted = false
+        )
+    )
 
     override fun getUserProfile(): Flow<UserProfile> = _userProfile
 
@@ -41,5 +47,15 @@ class UserPreferencesRepositoryImpl @Inject constructor() : UserPreferencesRepos
 
     override suspend fun setThemeMode(themeMode: AppThemeMode) {
         _userProfile.value = _userProfile.value.copy(themeMode = themeMode)
+    }
+
+    override suspend fun completeSetup(username: String, pin: String, pinLength: Int) {
+        _userProfile.value = _userProfile.value.copy(
+            username = username,
+            pinCode = pin,
+            pinLength = pinLength,
+            isJournalLocked = true,
+            isSetupCompleted = true
+        )
     }
 }

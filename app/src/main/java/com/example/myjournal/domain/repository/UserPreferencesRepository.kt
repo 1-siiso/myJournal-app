@@ -13,4 +13,5 @@ interface UserPreferencesRepository {
     suspend fun setBiometricEnabled(enabled: Boolean)
     suspend fun setAutoLockTimeout(minutes: Int)
     suspend fun setThemeMode(themeMode: AppThemeMode)
+    suspend fun completeSetup(username: String, pin: String, pinLength: Int)
 }

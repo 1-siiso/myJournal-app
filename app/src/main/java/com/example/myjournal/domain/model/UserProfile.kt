@@ -5,11 +5,13 @@ enum class AppThemeMode {
 }
 
 data class UserProfile(
-    val username: String = "Elena",
+    val username: String = "",
     val profilePictureUri: String? = null,
-    val isJournalLocked: Boolean = false,
+    val isJournalLocked: Boolean = true,
     val pinCode: String = "",
+    val pinLength: Int = 4,
     val isBiometricEnabled: Boolean = false,
     val autoLockTimeoutMinutes: Int = 5,
-    val themeMode: AppThemeMode = AppThemeMode.SYSTEM
+    val themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    val isSetupCompleted: Boolean = false
 )
