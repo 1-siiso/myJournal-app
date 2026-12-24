@@ -2,6 +2,8 @@
 .gradle/
 **/build/
 build/
+app/build/
+.kotlin/
 !gradle/wrapper/gradle-wrapper.jar
 
 # Gradle local configuration
