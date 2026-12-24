@@ -32,14 +32,7 @@ class MainActivity : ComponentActivity() {
             val homeUiState by homeViewModel.uiState.collectAsState()
             val profile = homeUiState.userProfile
 
-            val systemDark = isSystemInDarkTheme()
-            val darkTheme = when (profile.themeMode) {
-                AppThemeMode.SYSTEM -> systemDark
-                AppThemeMode.LIGHT -> false
-                AppThemeMode.DARK -> true
-            }
-
-            MyJournalTheme(darkTheme = darkTheme) {
+            MyJournalTheme(themeMode = profile.themeMode) {
                 var isUnlocked by remember { mutableStateOf(false) }
 
                 when {
@@ -176,11 +169,21 @@ class MainActivity : ComponentActivity() {
                                         onUpdateProfilePicture = { uri -> settingsViewModel.updateProfilePicture(uri) },
                                         onToggleLock = { locked -> settingsViewModel.setJournalLocked(locked) },
                                         onToggleBiometric = { enabled -> settingsViewModel.setBiometric(enabled) },
-                                        onThemeSelected = { mode -> settingsViewModel.setThemeMode(mode) },
+                                        onNavigateToThemes = { navController.navigate(Screen.Themes.route) },
                                         onExportJsonToUri = { uri, cb -> settingsViewModel.exportJsonBackup(uri, cb) },
                                         onExportTextToUri = { uri, cb -> settingsViewModel.exportTextBackup(uri, cb) },
                                         onImportJsonFromUri = { uri, cb -> settingsViewModel.importJsonBackup(uri, cb) },
                                         onDeleteAllData = { settingsViewModel.deleteAllData() }
+                                    )
+                                }
+                                composable(Screen.Themes.route) {
+                                    val settingsViewModel: com.example.myjournal.ui.screens.settings.SettingsViewModel = hiltViewModel()
+                                    val settingsUiState by settingsViewModel.uiState.collectAsState()
+
+                                    ThemesScreen(
+                                        currentTheme = settingsUiState.userProfile.themeMode,
+                                        onThemeSelected = { mode -> settingsViewModel.setThemeMode(mode) },
+                                        onBack = { navController.popBackStack() }
                                     )
                                 }
                                 composable(Screen.Editor.route) { backStackEntry ->
