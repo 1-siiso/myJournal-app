@@ -1,7 +1,7 @@
 package com.example.myjournal.domain.model
 
 enum class AppThemeMode {
-    SYSTEM, LIGHT, DARK
+    LIGHT, BLACK, FOREST, OCEAN, LAVENDER, ROSE, SAND, SYSTEM, DARK
 }
 
 data class UserProfile(

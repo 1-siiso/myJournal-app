@@ -17,7 +17,7 @@ fun SettingsScreen(
     onUpdateProfilePicture: (String?) -> Unit = {},
     onToggleLock: (Boolean) -> Unit,
     onToggleBiometric: (Boolean) -> Unit,
-    onThemeSelected: (com.example.myjournal.domain.model.AppThemeMode) -> Unit,
+    onNavigateToThemes: () -> Unit,
     onExportJsonToUri: (Uri, (Boolean, String) -> Unit) -> Unit = { _, cb -> cb(false, "Unavailable") },
     onExportTextToUri: (Uri, (Boolean, String) -> Unit) -> Unit = { _, cb -> cb(false, "Unavailable") },
     onImportJsonFromUri: (Uri, (Boolean, String) -> Unit) -> Unit = { _, cb -> cb(false, "Unavailable") },
@@ -59,7 +59,7 @@ fun SettingsScreen(
             item {
                 AppearanceSection(
                     userProfile = uiState.userProfile,
-                    onThemeSelected = onThemeSelected
+                    onNavigateToThemes = onNavigateToThemes
                 )
             }
 
