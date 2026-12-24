@@ -55,7 +55,8 @@ object AppModule {
     fun provideJournalUseCases(
         repository: JournalRepository,
         getInsightsUseCase: GetInsightsUseCase,
-        getHomeDashboardUseCase: GetHomeDashboardUseCase
+        getHomeDashboardUseCase: GetHomeDashboardUseCase,
+        getCalendarMonthUseCase: GetCalendarMonthUseCase
     ): JournalUseCases {
         return JournalUseCases(
             getEntries = GetEntriesUseCase(repository),
@@ -64,7 +65,8 @@ object AppModule {
             deleteEntry = DeleteJournalEntryUseCase(repository),
             toggleFavorite = ToggleFavoriteUseCase(repository),
             getInsights = getInsightsUseCase,
-            getHomeDashboard = getHomeDashboardUseCase
+            getHomeDashboard = getHomeDashboardUseCase,
+            getCalendarMonth = getCalendarMonthUseCase
         )
     }
 }

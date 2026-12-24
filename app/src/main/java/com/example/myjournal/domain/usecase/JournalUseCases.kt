@@ -49,5 +49,6 @@ data class JournalUseCases(
     val deleteEntry: DeleteJournalEntryUseCase,
     val toggleFavorite: ToggleFavoriteUseCase,
     val getInsights: GetInsightsUseCase,
-    val getHomeDashboard: GetHomeDashboardUseCase
+    val getHomeDashboard: GetHomeDashboardUseCase,
+    val getCalendarMonth: GetCalendarMonthUseCase
 )
