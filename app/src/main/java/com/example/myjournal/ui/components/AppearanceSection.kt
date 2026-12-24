@@ -2,9 +2,7 @@ package com.example.myjournal.ui.components
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BrightnessAuto
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -18,7 +16,7 @@ import com.example.myjournal.domain.model.UserProfile
 @Composable
 fun AppearanceSection(
     userProfile: UserProfile,
-    onThemeSelected: (AppThemeMode) -> Unit,
+    onNavigateToThemes: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -47,29 +45,59 @@ fun AppearanceSection(
                 )
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            // Clickable row to navigate to Themes screen
+            Surface(
+                onClick = onNavigateToThemes,
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.surface,
+                modifier = Modifier.fillMaxWidth()
             ) {
-                AppThemeMode.entries.forEach { mode ->
-                    val (label, icon, tint) = when (mode) {
-                        AppThemeMode.SYSTEM -> Triple("System", Icons.Default.BrightnessAuto, Color(0xFF4A78B8))
-                        AppThemeMode.LIGHT -> Triple("Light", Icons.Default.LightMode, Color(0xFFD9A21B))
-                        AppThemeMode.DARK -> Triple("Dark", Icons.Default.DarkMode, Color(0xFF7B6BA8))
-                    }
-                    FilterChip(
-                        selected = userProfile.themeMode == mode,
-                        onClick = { onThemeSelected(mode) },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = icon,
-                                contentDescription = null,
-                                tint = tint,
-                                modifier = Modifier.size(16.dp)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Palette,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Column {
+                            Text(
+                                text = "Themes",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
                             )
-                        },
-                        label = { Text(label) },
-                        modifier = Modifier.weight(1f)
+                            Spacer(modifier = Modifier.height(2.dp))
+                            val currentThemeName = when (userProfile.themeMode) {
+                                AppThemeMode.LIGHT -> "Light"
+                                AppThemeMode.BLACK -> "Black"
+                                AppThemeMode.FOREST -> "Forest"
+                                AppThemeMode.OCEAN -> "Ocean"
+                                AppThemeMode.LAVENDER -> "Lavender"
+                                AppThemeMode.ROSE -> "Rose"
+                                AppThemeMode.SAND -> "Sand"
+                                AppThemeMode.SYSTEM -> "System"
+                                AppThemeMode.DARK -> "Dark"
+                            }
+                            Text(
+                                text = currentThemeName,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = "Open Themes",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
