@@ -58,18 +58,28 @@ class MainActivity : ComponentActivity() {
                             .padding(paddingVals)
                     ) {
                         composable(Screen.Home.route) {
-                            // Collect entries from local DB via Home/Insights VM or shared ViewModel
-                            val insightsViewModel: InsightsViewModel = hiltViewModel()
-                            val insightsUiState by insightsViewModel.uiState.collectAsState()
-                            // For home, we can list dummy or real entries from insightsUiState or create a simple shared VM
-                            // Let's pass empty list or query entries
+                            val homeViewModel: com.example.myjournal.ui.screens.home.HomeViewModel = hiltViewModel()
+                            val homeUiState by homeViewModel.uiState.collectAsState()
+
                             HomeScreen(
-                                entries = emptyList(), // Will be wired to entries flow
+                                uiState = homeUiState,
                                 onNewEntryClick = {
                                     navController.navigate(Screen.Editor.createRoute())
                                 },
                                 onEntryClick = { entryId ->
                                     navController.navigate(Screen.Editor.createRoute(entryId))
+                                },
+                                onDeleteEntry = { entry ->
+                                    homeViewModel.deleteEntry(entry)
+                                },
+                                onToggleFavorite = { entry ->
+                                    homeViewModel.toggleFavorite(entry)
+                                },
+                                onToggleLock = {
+                                    homeViewModel.toggleJournalLock()
+                                },
+                                onArchiveClick = {
+                                    navController.navigate(Screen.History.route)
                                 }
                             )
                         }
@@ -100,11 +110,20 @@ class MainActivity : ComponentActivity() {
                         }
                         composable(Screen.Editor.route) { backStackEntry ->
                             val entryId = backStackEntry.arguments?.getString("entryId")?.toLongOrNull() ?: -1L
+                            val editorViewModel: JournalEditorViewModel = hiltViewModel()
+                            
+                            LaunchedEffect(entryId) {
+                                editorViewModel.loadEntry(entryId)
+                            }
+                            
+                            val currentEntry by editorViewModel.currentEntry.collectAsState()
+
                             JournalEditorScreen(
-                                entry = null,
+                                entry = currentEntry,
                                 onSave = { title, content, mood, isFavorite ->
-                                    // Save entry logic
-                                    navController.popBackStack()
+                                    editorViewModel.saveEntry(title, content, mood, isFavorite) {
+                                        navController.popBackStack()
+                                    }
                                 },
                                 onBack = { navController.popBackStack() }
                             )
