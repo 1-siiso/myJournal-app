@@ -105,18 +105,16 @@ Write down your thoughts, record how you feel, attach photos, videos, and voice 
 ## 📱 Screenshots
 
 <p align="center">
-  <i>Application screenshots will be displayed here.</i>
+  <b>Click to see images</b>
 </p>
-
-<!-- Add your screenshots below.
 
 <p align="center">
-  <img src="screenshots/home.png" width="200" />
-  <img src="screenshots/calendar.png" width="200" />
-  <img src="screenshots/history.png" width="200" />
+  <a href="screenshots/home.jpg">Home Dashboard</a> &nbsp;•&nbsp;
+  <a href="screenshots/calendar.jpg">Calendar View</a> &nbsp;•&nbsp;
+  <a href="UI/pinpage.jpeg">PIN Unlock Screen</a> &nbsp;•&nbsp;
+  <a href="UI/setting.jpeg">Settings Screen</a> &nbsp;•&nbsp;
+  <a href="UI/writing-memory.jpeg">Writing Memory Screen</a>
 </p>
-
--->
 
 ## 🛠️ Technology Stack
 
