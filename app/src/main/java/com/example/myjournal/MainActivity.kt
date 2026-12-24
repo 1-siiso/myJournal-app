@@ -84,7 +84,20 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable(Screen.Calendar.route) {
-                            CalendarScreen()
+                            val calendarViewModel: com.example.myjournal.ui.screens.calendar.CalendarViewModel = hiltViewModel()
+                            val calendarUiState by calendarViewModel.uiState.collectAsState()
+
+                            CalendarScreen(
+                                uiState = calendarUiState,
+                                onPrevMonth = { calendarViewModel.prevMonth() },
+                                onNextMonth = { calendarViewModel.nextMonth() },
+                                onDayClick = { day -> calendarViewModel.selectDay(day) },
+                                onEntryClick = { entryId ->
+                                    navController.navigate(Screen.Editor.createRoute(entryId))
+                                },
+                                onDeleteEntry = { entry -> calendarViewModel.deleteEntry(entry) },
+                                onToggleFavorite = { entry -> calendarViewModel.toggleFavorite(entry) }
+                            )
                         }
                         composable(Screen.History.route) {
                             HistoryScreen()
