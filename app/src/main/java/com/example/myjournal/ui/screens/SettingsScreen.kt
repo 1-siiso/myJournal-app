@@ -1,5 +1,6 @@
 package com.example.myjournal.ui.screens
 
+import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
@@ -13,9 +14,13 @@ import com.example.myjournal.ui.screens.settings.SettingsUiState
 fun SettingsScreen(
     uiState: SettingsUiState,
     onUpdateUsername: (String) -> Unit,
+    onUpdateProfilePicture: (String?) -> Unit = {},
     onToggleLock: (Boolean) -> Unit,
     onToggleBiometric: (Boolean) -> Unit,
     onThemeSelected: (com.example.myjournal.domain.model.AppThemeMode) -> Unit,
+    onExportJsonToUri: (Uri, (Boolean, String) -> Unit) -> Unit = { _, cb -> cb(false, "Unavailable") },
+    onExportTextToUri: (Uri, (Boolean, String) -> Unit) -> Unit = { _, cb -> cb(false, "Unavailable") },
+    onImportJsonFromUri: (Uri, (Boolean, String) -> Unit) -> Unit = { _, cb -> cb(false, "Unavailable") },
     onDeleteAllData: () -> Unit
 ) {
     Scaffold(
@@ -38,7 +43,8 @@ fun SettingsScreen(
             item {
                 ProfileSection(
                     userProfile = uiState.userProfile,
-                    onUpdateUsername = onUpdateUsername
+                    onUpdateUsername = onUpdateUsername,
+                    onUpdateProfilePicture = onUpdateProfilePicture
                 )
             }
 
@@ -59,6 +65,9 @@ fun SettingsScreen(
 
             item {
                 DataManagementSection(
+                    onExportJsonToUri = onExportJsonToUri,
+                    onExportTextToUri = onExportTextToUri,
+                    onImportJsonFromUri = onImportJsonFromUri,
                     onDeleteAllData = onDeleteAllData
                 )
             }

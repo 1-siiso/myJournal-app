@@ -56,7 +56,7 @@ fun TodayReflectionCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = if (hasWrittenToday) "View / Edit today's entry" else "Write new entry",
+                    text = if (hasWrittenToday) "View / Edit today's memory" else "Write new memory",
                     style = MaterialTheme.typography.labelLarge
                 )
             }

@@ -84,7 +84,7 @@ fun CalendarGridComponent(
                             .background(MaterialTheme.colorScheme.primary)
                     )
                     Text(
-                        text = "Entry recorded",
+                        text = "Memory recorded",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

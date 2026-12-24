@@ -39,7 +39,7 @@ fun WritingActivityChartComponent(
                     style = MaterialTheme.typography.headlineMedium
                 )
                 Text(
-                    text = "${activityPoints.sumOf { it.count }} entries",
+                    text = "${activityPoints.sumOf { it.count }} memories",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.primary
                 )

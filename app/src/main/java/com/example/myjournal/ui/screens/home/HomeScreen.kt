@@ -38,7 +38,7 @@ fun HomeScreen(
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary
             ) {
-                Icon(Icons.Default.Add, contentDescription = "New Entry")
+                Icon(Icons.Default.Add, contentDescription = "New Memory")
             }
         }
     ) { paddingVals ->

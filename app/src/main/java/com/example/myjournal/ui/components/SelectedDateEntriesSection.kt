@@ -49,7 +49,7 @@ fun SelectedDateEntriesSection(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Tap a calendar date to view entries.",
+                    text = "Tap a calendar date to view memories.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -66,7 +66,7 @@ fun SelectedDateEntriesSection(
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        text = "No entries recorded on this day.",
+                        text = "No memories recorded on this day.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

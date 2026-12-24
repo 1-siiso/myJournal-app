@@ -12,8 +12,17 @@ class FirstLaunchSetupViewModel @Inject constructor(
     private val preferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
-    fun completeSetup(username: String, pin: String, pinLength: Int, onComplete: () -> Unit) {
+    fun completeSetup(
+        username: String,
+        pin: String,
+        pinLength: Int,
+        profilePictureUri: String? = null,
+        onComplete: () -> Unit
+    ) {
         viewModelScope.launch {
+            if (!profilePictureUri.isNullOrBlank()) {
+                preferencesRepository.updateProfilePicture(profilePictureUri)
+            }
             preferencesRepository.completeSetup(username.trim(), pin, pinLength)
             onComplete()
         }

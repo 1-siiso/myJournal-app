@@ -36,7 +36,7 @@ fun RecentEntriesSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Recent entries",
+                text = "Recent memories",
                 style = MaterialTheme.typography.headlineMedium
             )
             TextButton(onClick = onArchiveClick) {
@@ -62,7 +62,7 @@ fun RecentEntriesSection(
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Write your first entry to get started.",
+                        text = "Write your first memory to get started.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

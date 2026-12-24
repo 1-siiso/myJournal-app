@@ -30,7 +30,7 @@ fun DateEntriesDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Entries on $dateStr") },
+        title = { Text("Memories on $dateStr") },
         text = {
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(8.dp),

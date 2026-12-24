@@ -60,7 +60,7 @@ fun HistoryScreen(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             text = if (uiState.searchQuery.isNotBlank() || uiState.selectedMood != null || uiState.favoritesOnly)
-                                "No matching journal entries found."
+                                "No matching journal memories found."
                             else
                                 "Your journal archive is empty.",
                             style = MaterialTheme.typography.titleMedium,

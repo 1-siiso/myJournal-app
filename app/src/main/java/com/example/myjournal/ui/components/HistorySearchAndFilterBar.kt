@@ -33,7 +33,7 @@ fun HistorySearchAndFilterBar(
         OutlinedTextField(
             value = searchQuery,
             onValueChange = onSearchQueryChange,
-            placeholder = { Text("Search entries...") },
+            placeholder = { Text("Search memories...") },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             singleLine = true,
             shape = MaterialTheme.shapes.extraLarge,

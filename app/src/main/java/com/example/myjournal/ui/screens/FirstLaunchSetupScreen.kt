@@ -1,6 +1,10 @@
 package com.example.myjournal.ui.screens
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -24,6 +28,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -34,19 +40,44 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.myjournal.ui.util.LocalMediaStorage
+import com.example.myjournal.ui.util.rememberLocalImageBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun FirstLaunchSetupScreen(
-    onCompleteSetup: (username: String, pin: String, pinLength: Int) -> Unit
+    onCompleteSetup: (username: String, pin: String, pinLength: Int, profilePictureUri: String?) -> Unit
 ) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
     var username by remember { mutableStateOf("") }
     var pinLength by remember { mutableIntStateOf(4) }
     var createPin by remember { mutableStateOf("") }
     var confirmPin by remember { mutableStateOf("") }
     var showCreatePin by remember { mutableStateOf(false) }
     var showConfirmPin by remember { mutableStateOf(false) }
-    var hasAvatar by remember { mutableStateOf(false) }
+    var profilePhotoPath by remember { mutableStateOf<String?>(null) }
     var isSubmitting by remember { mutableStateOf(false) }
+
+    val avatarBitmap = rememberLocalImageBitmap(profilePhotoPath, maxSizePx = 320)
+
+    val photoPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val savedPath = withContext(Dispatchers.IO) {
+                    LocalMediaStorage.copyUriToInternalStorage(context, uri, folder = "profile")
+                }
+                profilePhotoPath = savedPath ?: uri.toString()
+            }
+        }
+    }
+
+    val hasAvatar = profilePhotoPath != null
 
     val focusManager = LocalFocusManager.current
     val scrollState = rememberScrollState()
@@ -148,15 +179,19 @@ fun FirstLaunchSetupScreen(
                                     else MaterialTheme.colorScheme.outlineVariant,
                                     shape = CircleShape
                                 )
-                                .clickable { hasAvatar = true },
+                                .clickable {
+                                    photoPicker.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                    )
+                                },
                             contentAlignment = Alignment.Center
                         ) {
-                            if (hasAvatar) {
-                                val initial = trimmedUsername.firstOrNull()?.uppercaseChar()?.toString() ?: "M"
-                                Text(
-                                    text = initial,
-                                    style = MaterialTheme.typography.headlineLarge,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                            if (avatarBitmap != null) {
+                                Image(
+                                    bitmap = avatarBitmap,
+                                    contentDescription = "Selected profile photo",
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier.fillMaxSize()
                                 )
                             } else {
                                 Icon(
@@ -200,7 +235,11 @@ fun FirstLaunchSetupScreen(
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier
                                 .clip(RoundedCornerShape(8.dp))
-                                .clickable { hasAvatar = true }
+                                .clickable {
+                                    photoPicker.launch(
+                                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                    )
+                                }
                                 .padding(horizontal = 4.dp, vertical = 2.dp)
                         )
                         if (hasAvatar) {
@@ -210,7 +249,7 @@ fun FirstLaunchSetupScreen(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
-                                    .clickable { hasAvatar = false }
+                                    .clickable { profilePhotoPath = null }
                                     .padding(horizontal = 4.dp, vertical = 2.dp)
                             )
                         }
@@ -370,7 +409,7 @@ fun FirstLaunchSetupScreen(
                                         focusManager.clearFocus()
                                         if (isFormValid) {
                                             isSubmitting = true
-                                            onCompleteSetup(trimmedUsername, createPin, pinLength)
+                                            onCompleteSetup(trimmedUsername, createPin, pinLength, profilePhotoPath)
                                         }
                                     }
                                 )
@@ -401,7 +440,7 @@ fun FirstLaunchSetupScreen(
                     onClick = {
                         if (isFormValid) {
                             isSubmitting = true
-                            onCompleteSetup(trimmedUsername, createPin, pinLength)
+                            onCompleteSetup(trimmedUsername, createPin, pinLength, profilePhotoPath)
                         }
                     },
                     enabled = isFormValid,

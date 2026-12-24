@@ -63,7 +63,7 @@ fun MoodDistributionComponent(
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                                 Text(
-                                    text = "${item.count} entries (${item.percentage.toInt()}%)",
+                                    text = "${item.count} memories (${item.percentage.toInt()}%)",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )

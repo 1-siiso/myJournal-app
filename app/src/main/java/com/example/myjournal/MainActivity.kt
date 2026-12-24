@@ -46,8 +46,8 @@ class MainActivity : ComponentActivity() {
                     !profile.isSetupCompleted -> {
                         val setupViewModel: FirstLaunchSetupViewModel = hiltViewModel()
                         FirstLaunchSetupScreen(
-                            onCompleteSetup = { username, pin, pinLength ->
-                                setupViewModel.completeSetup(username, pin, pinLength) {
+                            onCompleteSetup = { username, pin, pinLength, profilePictureUri ->
+                                setupViewModel.completeSetup(username, pin, pinLength, profilePictureUri) {
                                     isUnlocked = true
                                 }
                             }
@@ -173,9 +173,13 @@ class MainActivity : ComponentActivity() {
                                     SettingsScreen(
                                         uiState = settingsUiState,
                                         onUpdateUsername = { name -> settingsViewModel.updateUsername(name) },
+                                        onUpdateProfilePicture = { uri -> settingsViewModel.updateProfilePicture(uri) },
                                         onToggleLock = { locked -> settingsViewModel.setJournalLocked(locked) },
                                         onToggleBiometric = { enabled -> settingsViewModel.setBiometric(enabled) },
                                         onThemeSelected = { mode -> settingsViewModel.setThemeMode(mode) },
+                                        onExportJsonToUri = { uri, cb -> settingsViewModel.exportJsonBackup(uri, cb) },
+                                        onExportTextToUri = { uri, cb -> settingsViewModel.exportTextBackup(uri, cb) },
+                                        onImportJsonFromUri = { uri, cb -> settingsViewModel.importJsonBackup(uri, cb) },
                                         onDeleteAllData = { settingsViewModel.deleteAllData() }
                                     )
                                 }
@@ -191,12 +195,15 @@ class MainActivity : ComponentActivity() {
 
                                     JournalEditorScreen(
                                         entry = currentEntry,
-                                        onSave = { title, content, mood, isFavorite ->
-                                            editorViewModel.saveEntry(title, content, mood, isFavorite) {
+                                        onSave = { title, content, mood, isFavorite, mediaAttachments ->
+                                            editorViewModel.saveEntry(title, content, mood, isFavorite, mediaAttachments) {
                                                 navController.popBackStack()
                                             }
                                         },
-                                        onBack = { navController.popBackStack() }
+                                        onBack = { navController.popBackStack() },
+                                        onToggleFavoriteDirect = { fav ->
+                                            editorViewModel.toggleFavorite(fav)
+                                        }
                                     )
                                 }
                             }

@@ -121,12 +121,12 @@ fun InsightsScreen(
                                 style = MaterialTheme.typography.headlineMedium
                             )
                             Text(
-                                text = "Write your first journal entry and your personal insights will appear here.",
+                                text = "Write your first journal memory and your personal insights will appear here.",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Button(onClick = onNavigateToEditor) {
-                                Text("Write Entry")
+                                Text("Write Memory")
                             }
                         }
                     }
@@ -140,7 +140,7 @@ fun InsightsScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             StatCard(
-                                title = "Entries",
+                                title = "Memories",
                                 value = data.totalEntries.toString(),
                                 icon = Icons.Default.MenuBook,
                                 modifier = Modifier.weight(1f)
