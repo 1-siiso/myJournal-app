@@ -1,5 +1,6 @@
 package com.example.myjournal.data.repository
 
+import com.example.myjournal.domain.model.AppThemeMode
 import com.example.myjournal.domain.model.UserProfile
 import com.example.myjournal.domain.repository.UserPreferencesRepository
 import kotlinx.coroutines.flow.Flow
@@ -18,7 +19,27 @@ class UserPreferencesRepositoryImpl @Inject constructor() : UserPreferencesRepos
         _userProfile.value = _userProfile.value.copy(username = name)
     }
 
+    override suspend fun updateProfilePicture(uri: String?) {
+        _userProfile.value = _userProfile.value.copy(profilePictureUri = uri)
+    }
+
     override suspend fun setJournalLocked(locked: Boolean) {
         _userProfile.value = _userProfile.value.copy(isJournalLocked = locked)
+    }
+
+    override suspend fun updatePin(pin: String) {
+        _userProfile.value = _userProfile.value.copy(pinCode = pin)
+    }
+
+    override suspend fun setBiometricEnabled(enabled: Boolean) {
+        _userProfile.value = _userProfile.value.copy(isBiometricEnabled = enabled)
+    }
+
+    override suspend fun setAutoLockTimeout(minutes: Int) {
+        _userProfile.value = _userProfile.value.copy(autoLockTimeoutMinutes = minutes)
+    }
+
+    override suspend fun setThemeMode(themeMode: AppThemeMode) {
+        _userProfile.value = _userProfile.value.copy(themeMode = themeMode)
     }
 }
