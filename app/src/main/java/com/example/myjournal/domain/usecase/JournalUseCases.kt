@@ -48,5 +48,6 @@ data class JournalUseCases(
     val saveEntry: SaveJournalEntryUseCase,
     val deleteEntry: DeleteJournalEntryUseCase,
     val toggleFavorite: ToggleFavoriteUseCase,
-    val getInsights: GetInsightsUseCase
+    val getInsights: GetInsightsUseCase,
+    val getHomeDashboard: GetHomeDashboardUseCase
 )

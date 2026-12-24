@@ -54,7 +54,8 @@ object AppModule {
     @Singleton
     fun provideJournalUseCases(
         repository: JournalRepository,
-        getInsightsUseCase: GetInsightsUseCase
+        getInsightsUseCase: GetInsightsUseCase,
+        getHomeDashboardUseCase: GetHomeDashboardUseCase
     ): JournalUseCases {
         return JournalUseCases(
             getEntries = GetEntriesUseCase(repository),
@@ -62,7 +63,8 @@ object AppModule {
             saveEntry = SaveJournalEntryUseCase(repository),
             deleteEntry = DeleteJournalEntryUseCase(repository),
             toggleFavorite = ToggleFavoriteUseCase(repository),
-            getInsights = getInsightsUseCase
+            getInsights = getInsightsUseCase,
+            getHomeDashboard = getHomeDashboardUseCase
         )
     }
 }
