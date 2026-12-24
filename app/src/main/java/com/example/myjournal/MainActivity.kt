@@ -133,7 +133,17 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable(Screen.Settings.route) {
-                            SettingsScreen()
+                            val settingsViewModel: com.example.myjournal.ui.screens.settings.SettingsViewModel = hiltViewModel()
+                            val settingsUiState by settingsViewModel.uiState.collectAsState()
+
+                            SettingsScreen(
+                                uiState = settingsUiState,
+                                onUpdateUsername = { name -> settingsViewModel.updateUsername(name) },
+                                onToggleLock = { locked -> settingsViewModel.setJournalLocked(locked) },
+                                onToggleBiometric = { enabled -> settingsViewModel.setBiometric(enabled) },
+                                onThemeSelected = { mode -> settingsViewModel.setThemeMode(mode) },
+                                onDeleteAllData = { settingsViewModel.deleteAllData() }
+                            )
                         }
                         composable(Screen.Editor.route) { backStackEntry ->
                             val entryId = backStackEntry.arguments?.getString("entryId")?.toLongOrNull() ?: -1L
