@@ -88,7 +88,7 @@ Write down your thoughts, record how you feel, attach photos, videos, and voice 
 ### ⚙️ Settings
 - **Profile**: update your display name and pick a profile photo.
 - **Security**: toggle journal lock and biometric preference.
-- **Appearance**: switch between **System**, **Light**, and **Dark** modes (persisted across restarts).
+- **Appearance**: choose from 7 stunning themes (Light, Black, Forest, Ocean, Lavender, Rose, Sand) via a dedicated Themes screen with color palette previews (persisted across restarts).
 - **Data Management**: export JSON backup, import JSON backup, export memories as plain text, or delete all data.
 - **About**: app version, offline privacy info, and developer credit.
 
