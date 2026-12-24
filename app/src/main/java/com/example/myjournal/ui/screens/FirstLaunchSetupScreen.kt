@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.PhotoCamera
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,11 +26,12 @@ fun FirstLaunchSetupScreen(
     var pinLength by remember { mutableStateOf(4) }
     var createPin by remember { mutableStateOf("") }
     var confirmPin by remember { mutableStateOf("") }
-    var pinError by remember { mutableStateOf(false) }
+    var hasAvatar by remember { mutableStateOf(false) }
 
+    val pinsMatch = createPin.isNotEmpty() && createPin == confirmPin
     val isFormValid = username.isNotBlank() &&
             createPin.length == pinLength &&
-            createPin == confirmPin
+            pinsMatch
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -47,13 +49,13 @@ fun FirstLaunchSetupScreen(
                 verticalArrangement = Arrangement.spacedBy(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
-                // Header
+                // A. Header
                 Box(
                     modifier = Modifier
-                        .size(56.dp)
-                        .clip(RoundedCornerShape(16.dp))
+                        .size(48.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .background(MaterialTheme.colorScheme.primaryContainer),
                     contentAlignment = Alignment.Center
                 ) {
@@ -61,13 +63,13 @@ fun FirstLaunchSetupScreen(
                         imageVector = Icons.AutoMirrored.Filled.MenuBook,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(28.dp)
+                        modifier = Modifier.size(24.dp)
                     )
                 }
 
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     Text(
                         text = "Welcome to MyJournal",
@@ -80,33 +82,73 @@ fun FirstLaunchSetupScreen(
                     )
                 }
 
-                // Avatar preview
-                Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.surfaceContainerLow),
-                    contentAlignment = Alignment.Center
+                // B. Profile Picture Section
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Person,
-                        contentDescription = null,
-                        modifier = Modifier.size(40.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Box(modifier = Modifier.size(80.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .size(80.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                                .clickable { hasAvatar = !hasAvatar },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            if (hasAvatar && username.isNotBlank()) {
+                                Text(
+                                    text = username.take(1).uppercase(),
+                                    style = MaterialTheme.typography.headlineLarge,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Default.Person,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(36.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        Box(
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(28.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primary),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.PhotoCamera,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
+
+                    TextButton(onClick = { hasAvatar = !hasAvatar }) {
+                        Text(
+                            text = if (hasAvatar && username.isNotBlank()) "Change photo" else "Add photo (optional)",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
 
-                // Username field
+                // C. Username Section
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
                     label = { Text("What should we call you?") },
                     placeholder = { Text("Enter your name") },
                     singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                // PIN Security Card
+                // D. PIN Creation Section
                 Card(
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
                     shape = MaterialTheme.shapes.large,
@@ -123,9 +165,9 @@ fun FirstLaunchSetupScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Column {
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text("Secure your journal", style = MaterialTheme.typography.titleMedium)
-                                Text("Create a private PIN", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text("Create a private PIN to protect your memories.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             Row(
                                 modifier = Modifier
@@ -148,53 +190,97 @@ fun FirstLaunchSetupScreen(
                                 Surface(
                                     color = if (pinLength == 6) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainer,
                                     shape = CircleShape,
-                                    modifier = Modifier.clickable { pinLength = 6 }
+                                    modifier = Modifier.clickable {
+                                        pinLength = 6
+                                    }
                                 ) {
                                     Text("6-digit", style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp), color = if (pinLength == 6) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
                             }
                         }
 
-                        OutlinedTextField(
-                            value = createPin,
-                            onValueChange = {
-                                if (it.length <= pinLength && it.all { ch -> ch.isDigit() }) {
-                                    createPin = it
-                                    pinError = confirmPin.isNotEmpty() && createPin != confirmPin
+                        // Create PIN field
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("Create PIN", style = MaterialTheme.typography.labelMedium)
+                                // Dot indicators
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    for (i in 0 until pinLength) {
+                                        val filled = i < createPin.length
+                                        Box(
+                                            modifier = Modifier
+                                                .size(8.dp)
+                                                .clip(CircleShape)
+                                                .background(if (filled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
+                                        )
+                                    }
                                 }
-                            },
-                            label = { Text("Create PIN ($pinLength digits)") },
-                            visualTransformation = PasswordVisualTransformation(),
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-
-                        OutlinedTextField(
-                            value = confirmPin,
-                            onValueChange = {
-                                if (it.length <= pinLength && it.all { ch -> ch.isDigit() }) {
-                                    confirmPin = it
-                                    pinError = createPin.isNotEmpty() && createPin != confirmPin
-                                }
-                            },
-                            label = { Text("Confirm PIN") },
-                            visualTransformation = PasswordVisualTransformation(),
-                            singleLine = true,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-
-                        if (pinError) {
-                            Text(
-                                text = "PINs do not match",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.error
+                            }
+                            OutlinedTextField(
+                                value = createPin,
+                                onValueChange = {
+                                    if (it.length <= pinLength && it.all { ch -> ch.isDigit() }) {
+                                        createPin = it
+                                    }
+                                },
+                                placeholder = { Text("Enter your PIN") },
+                                visualTransformation = PasswordVisualTransformation(),
+                                singleLine = true,
+                                shape = RoundedCornerShape(8.dp),
+                                modifier = Modifier.fillMaxWidth()
                             )
+                        }
+
+                        // Confirm PIN field
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("Confirm PIN", style = MaterialTheme.typography.labelMedium)
+                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    for (i in 0 until pinLength) {
+                                        val filled = i < confirmPin.length
+                                        Box(
+                                            modifier = Modifier
+                                                .size(8.dp)
+                                                .clip(CircleShape)
+                                                .background(if (filled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
+                                        )
+                                    }
+                                }
+                            }
+                            OutlinedTextField(
+                                value = confirmPin,
+                                onValueChange = {
+                                    if (it.length <= pinLength && it.all { ch -> ch.isDigit() }) {
+                                        confirmPin = it
+                                    }
+                                },
+                                placeholder = { Text("Re-enter your PIN") },
+                                visualTransformation = PasswordVisualTransformation(),
+                                singleLine = true,
+                                shape = RoundedCornerShape(8.dp),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            if (confirmPin.isNotEmpty() && !pinsMatch) {
+                                Text(
+                                    text = "PINs do not match",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            // Footer / Submit
+            // E. Footer
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
